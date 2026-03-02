@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZULU Assessment Tool — Scenario Visualization</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; color: #333; padding: 20px; }
+    h1 { text-align: center; margin: 20px 0; color: #1a237e; }
+    .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+    .scenario-card { background: white; border-radius: 8px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .scenario-card h2 { color: #1a237e; margin-bottom: 8px; }
+    .description { color: #666; margin-bottom: 16px; font-style: italic; }
+    .comparison { display: flex; gap: 24px; }
+    .cvss-view { flex: 1.5; }
+    .zulu-view { flex: 1; background: #fafafa; padding: 16px; border-radius: 8px; border: 2px solid #e0e0e0; }
+    .vuln-table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+    .vuln-table th { background: #e8eaf6; padding: 6px 8px; text-align: left; }
+    .vuln-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+    .vuln-critical td:first-child { color: #d32f2f; font-weight: bold; }
+    .vuln-high td:first-child { color: #f57c00; font-weight: bold; }
+    .vuln-medium td:first-child { color: #fbc02d; }
+    .vuln-low td:first-child { color: #388e3c; }
+    .zulu-vector { margin: 12px 0; }
+    .m-score { display: inline-block; font-size: 2.5em; font-weight: bold; color: white; padding: 8px 20px; border-radius: 8px; margin-bottom: 12px; }
+    .band-row { display: flex; align-items: center; margin: 6px 0; }
+    .band-label { width: 70px; font-size: 0.85em; font-weight: bold; }
+    .band-bar-bg { flex: 1; height: 20px; background: #eee; border-radius: 4px; margin: 0 8px; }
+    .band-bar { height: 100%; border-radius: 4px; transition: width 0.3s; }
+    .band-count { width: 40px; text-align: right; font-weight: bold; }
+    .triage-badge { display: inline-block; color: white; padding: 6px 16px; border-radius: 20px; font-weight: bold; margin: 12px 0; }
+    .triage-desc { color: #666; font-size: 0.9em; }
+    .compression { color: #1a237e; font-weight: bold; margin-top: 8px; }
+    h3 { margin-bottom: 10px; color: #333; font-size: 1em; }
+    @media (max-width: 768px) { .comparison { flex-direction: column; } }
+</style>
+</head>
+<body>
+<h1>ZULU Assessment Tool</h1>
+<p class="subtitle">Proof-of-Concept Visualization: CVSS Full View vs. ZULU Compact Vector</p>
+
+        <div class="scenario-card">
+            <h2>A: Minimalist Home Network</h2>
+            <p class="description">A simple home network with a Wi-Fi router and a few smartphones. Well-maintained, automatic updates enabled.</p>
+
+            <div class="comparison">
+                <div class="cvss-view">
+                    <h3>CVSS Full View (2 data points)</h3>
+                    <table class="vuln-table">
+                        <tr><th>CVSS</th><th>CVE</th><th>Description</th><th>Device</th></tr>
+                        
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2022-46139</td>
+                <td>Info disclosure in TP-Link admin panel</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-4499</td>
+                <td>DNS rebinding in TP-Link router</td>
+                <td>TP-Link Router</td>
+            </tr>
+                    </table>
+                </div>
+
+                <div class="zulu-view">
+                    <h3>ZULU View (5 data points)</h3>
+                    <div class="zulu-vector">
+                        <div class="m-score" style="background:#fbc02d">6</div>
+                        
+            <div class="band-row">
+                <span class="band-label" style="color:#d32f2f">Critical</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#d32f2f"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#f57c00">High</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#f57c00"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#fbc02d">Medium</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:22.22222222222222%;background:#fbc02d"></div>
+                </div>
+                <span class="band-count">2</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#388e3c">Low</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#388e3c"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+                    </div>
+                    <div class="triage-badge" style="background:#fbc02d">
+                        SCHEDULED
+                    </div>
+                    <p class="triage-desc">Medium-severity issues require planned remediation</p>
+                    <p class="compression">Compression: 0.4x reduction</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scenario-card">
+            <h2>B: Home Office (Typical)</h2>
+            <p class="description">A standard home-office setup: router, a network printer, and a smart TV.</p>
+
+            <div class="comparison">
+                <div class="cvss-view">
+                    <h3>CVSS Full View (10 data points)</h3>
+                    <table class="vuln-table">
+                        <tr><th>CVSS</th><th>CVE</th><th>Description</th><th>Device</th></tr>
+                        
+            <tr class="vuln-high">
+                <td>8.1</td>
+                <td>CVE-2022-35401</td>
+                <td>Authentication bypass ASUS Router</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-38393</td>
+                <td>DoS in ASUS Router</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-24291</td>
+                <td>Unauthorized access HP printers</td>
+                <td>HP Printer</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.8</td>
+                <td>CVE-2023-39238</td>
+                <td>Format string in ASUS RT</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.7</td>
+                <td>CVE-2021-25372</td>
+                <td>Memory corruption in Samsung</td>
+                <td>Samsung Smart TV</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.5</td>
+                <td>CVE-2023-26301</td>
+                <td>Local privilege escalation HP</td>
+                <td>HP Printer</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-38105</td>
+                <td>Info disclosure ASUS</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-39908</td>
+                <td>Info leak in Samsung SmartThings</td>
+                <td>Samsung Smart TV</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>4.4</td>
+                <td>CVE-2023-21492</td>
+                <td>Kernel info leak Samsung</td>
+                <td>Samsung Smart TV</td>
+            </tr>
+            <tr class="vuln-low">
+                <td>3.3</td>
+                <td>CVE-2022-24292</td>
+                <td>Info disclosure HP print driver</td>
+                <td>HP Printer</td>
+            </tr>
+                    </table>
+                </div>
+
+                <div class="zulu-view">
+                    <h3>ZULU View (5 data points)</h3>
+                    <div class="zulu-vector">
+                        <div class="m-score" style="background:#f57c00">8</div>
+                        
+            <div class="band-row">
+                <span class="band-label" style="color:#d32f2f">Critical</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#d32f2f"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#f57c00">High</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:33.33333333333333%;background:#f57c00"></div>
+                </div>
+                <span class="band-count">3</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#fbc02d">Medium</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:66.66666666666666%;background:#fbc02d"></div>
+                </div>
+                <span class="band-count">6</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#388e3c">Low</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:11.11111111111111%;background:#388e3c"></div>
+                </div>
+                <span class="band-count">1</span>
+            </div>
+                    </div>
+                    <div class="triage-badge" style="background:#f57c00">
+                        URGENT
+                    </div>
+                    <p class="triage-desc">High-severity vulnerability detected</p>
+                    <p class="compression">Compression: 2.0x reduction</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scenario-card">
+            <h2>C: Smart Home (IoT-Heavy)</h2>
+            <p class="description">IoT-rich environment: router, 2 IP cameras, smart TV, smart lighting, doorbell. Many devices, varied update cadences.</p>
+
+            <div class="comparison">
+                <div class="cvss-view">
+                    <h3>CVSS Full View (14 data points)</h3>
+                    <table class="vuln-table">
+                        <tr><th>CVSS</th><th>CVE</th><th>Description</th><th>Device</th></tr>
+                        
+            <tr class="vuln-high">
+                <td>8.8</td>
+                <td>CVE-2023-1389</td>
+                <td>Command injection in TP-Link Archer AX21</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.9</td>
+                <td>CVE-2020-6007</td>
+                <td>Buffer overflow Zigbee Philips Hue</td>
+                <td>Philips Hue Bridge</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-28171</td>
+                <td>SSRF in Hikvision products</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2023-26258</td>
+                <td>Path traversal D-Link</td>
+                <td>D-Link Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.2</td>
+                <td>CVE-2023-0936</td>
+                <td>Authentication bypass TP-Link</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2022-46139</td>
+                <td>Info disclosure in TP-Link admin panel</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2021-36261</td>
+                <td>Path traversal in Hikvision firmware</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2022-44621</td>
+                <td>Sensitive data exposure Ring</td>
+                <td>Ring Doorbell</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-4499</td>
+                <td>DNS rebinding in TP-Link router</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-39908</td>
+                <td>Info leak in Samsung SmartThings</td>
+                <td>Samsung Smart TV</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2020-6008</td>
+                <td>SSRF in Philips Hue Bridge</td>
+                <td>Philips Hue Bridge</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>4.4</td>
+                <td>CVE-2023-21492</td>
+                <td>Kernel info leak Samsung</td>
+                <td>Samsung Smart TV</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>4.3</td>
+                <td>CVE-2023-28809</td>
+                <td>Improper access control</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>4.3</td>
+                <td>CVE-2022-44622</td>
+                <td>Improper auth Ring products</td>
+                <td>Ring Doorbell</td>
+            </tr>
+                    </table>
+                </div>
+
+                <div class="zulu-view">
+                    <h3>ZULU View (5 data points)</h3>
+                    <div class="zulu-vector">
+                        <div class="m-score" style="background:#f57c00">8</div>
+                        
+            <div class="band-row">
+                <span class="band-label" style="color:#d32f2f">Critical</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#d32f2f"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#f57c00">High</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:55.55555555555556%;background:#f57c00"></div>
+                </div>
+                <span class="band-count">5</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#fbc02d">Medium</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:100.0%;background:#fbc02d"></div>
+                </div>
+                <span class="band-count">9</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#388e3c">Low</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#388e3c"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+                    </div>
+                    <div class="triage-badge" style="background:#f57c00">
+                        URGENT
+                    </div>
+                    <p class="triage-desc">High-severity vulnerability detected</p>
+                    <p class="compression">Compression: 2.8x reduction</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scenario-card">
+            <h2>D: Compromised Small Office</h2>
+            <p class="description">A small office network with unpatched critical vulnerabilities. NAS has critical RCE, router has auth bypass, cameras have known exploits.</p>
+
+            <div class="comparison">
+                <div class="cvss-view">
+                    <h3>CVSS Full View (23 data points)</h3>
+                    <table class="vuln-table">
+                        <tr><th>CVSS</th><th>CVE</th><th>Description</th><th>Device</th></tr>
+                        
+            <tr class="vuln-critical">
+                <td>10.0</td>
+                <td>CVE-2022-43931</td>
+                <td>Critical RCE in Synology VPN</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-26376</td>
+                <td>Critical memory corruption ASUS RT</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2023-35086</td>
+                <td>Buffer overflow ASUS RT</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-27624</td>
+                <td>Out-of-bounds write in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-27625</td>
+                <td>Buffer overflow in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2021-36260</td>
+                <td>Critical RCE in Hikvision IP camera</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.1</td>
+                <td>CVE-2023-28808</td>
+                <td>Access control bypass Hikvision</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.4</td>
+                <td>CVE-2022-3942</td>
+                <td>Buffer overflow HP LaserJet</td>
+                <td>HP Printer</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.1</td>
+                <td>CVE-2022-35401</td>
+                <td>Authentication bypass ASUS Router</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.1</td>
+                <td>CVE-2022-27626</td>
+                <td>RCE in Synology VPN Plus Server</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-38393</td>
+                <td>DoS in ASUS Router</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2023-2729</td>
+                <td>PRNG weakness in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-28171</td>
+                <td>SSRF in Hikvision products</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2023-1707</td>
+                <td>Info disclosure HP printers</td>
+                <td>HP Printer</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-24291</td>
+                <td>Unauthorized access HP printers</td>
+                <td>HP Printer</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.8</td>
+                <td>CVE-2023-39238</td>
+                <td>Format string in ASUS RT</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2023-0142</td>
+                <td>Path traversal in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2021-36261</td>
+                <td>Path traversal in Hikvision firmware</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.5</td>
+                <td>CVE-2023-26301</td>
+                <td>Local privilege escalation HP</td>
+                <td>HP Printer</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-38105</td>
+                <td>Info disclosure ASUS</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>5.3</td>
+                <td>CVE-2022-27627</td>
+                <td>Info disclosure Synology</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>4.3</td>
+                <td>CVE-2023-28809</td>
+                <td>Improper access control</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-low">
+                <td>3.3</td>
+                <td>CVE-2022-24292</td>
+                <td>Info disclosure HP print driver</td>
+                <td>HP Printer</td>
+            </tr>
+                    </table>
+                </div>
+
+                <div class="zulu-view">
+                    <h3>ZULU View (5 data points)</h3>
+                    <div class="zulu-vector">
+                        <div class="m-score" style="background:#d32f2f">9</div>
+                        
+            <div class="band-row">
+                <span class="band-label" style="color:#d32f2f">Critical</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:77.77777777777779%;background:#d32f2f"></div>
+                </div>
+                <span class="band-count">7</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#f57c00">High</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:88.88888888888889%;background:#f57c00"></div>
+                </div>
+                <span class="band-count">8</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#fbc02d">Medium</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:77.77777777777779%;background:#fbc02d"></div>
+                </div>
+                <span class="band-count">7</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#388e3c">Low</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:11.11111111111111%;background:#388e3c"></div>
+                </div>
+                <span class="band-count">1</span>
+            </div>
+                    </div>
+                    <div class="triage-badge" style="background:#d32f2f">
+                        IMMEDIATE
+                    </div>
+                    <p class="triage-desc">Critical vulnerability detected or systemic high-severity exposure</p>
+                    <p class="compression">Compression: 4.6x reduction</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scenario-card">
+            <h2>E: Critical Emergency</h2>
+            <p class="description">A SOHO network where multiple critical RCE vulnerabilities are actively exploitable. Worst-case scenario requiring immediate action.</p>
+
+            <div class="comparison">
+                <div class="cvss-view">
+                    <h3>CVSS Full View (18 data points)</h3>
+                    <table class="vuln-table">
+                        <tr><th>CVSS</th><th>CVE</th><th>Description</th><th>Device</th></tr>
+                        
+            <tr class="vuln-critical">
+                <td>10.0</td>
+                <td>CVE-2022-43931</td>
+                <td>Critical RCE in Synology VPN</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-27624</td>
+                <td>Out-of-bounds write in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-27625</td>
+                <td>Buffer overflow in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2021-36260</td>
+                <td>Critical RCE in Hikvision IP camera</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2023-32169</td>
+                <td>Hardcoded credentials D-Link NAS</td>
+                <td>D-Link Camera</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-44808</td>
+                <td>RCE in D-Link DIR-878</td>
+                <td>D-Link Camera</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2022-26376</td>
+                <td>Critical memory corruption ASUS RT</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.8</td>
+                <td>CVE-2023-35086</td>
+                <td>Buffer overflow ASUS RT</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-critical">
+                <td>9.1</td>
+                <td>CVE-2023-28808</td>
+                <td>Access control bypass Hikvision</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.8</td>
+                <td>CVE-2023-1389</td>
+                <td>Command injection in TP-Link Archer AX21</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.8</td>
+                <td>CVE-2022-30075</td>
+                <td>RCE via TDDP in TP-Link Router</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.8</td>
+                <td>CVE-2023-27359</td>
+                <td>Buffer overflow in TP-Link AX1800</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>8.8</td>
+                <td>CVE-2022-41140</td>
+                <td>Stack overflow in D-Link DIR</td>
+                <td>D-Link Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-28171</td>
+                <td>SSRF in Hikvision products</td>
+                <td>Hikvision Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2023-26258</td>
+                <td>Path traversal D-Link</td>
+                <td>D-Link Camera</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.5</td>
+                <td>CVE-2022-38393</td>
+                <td>DoS in ASUS Router</td>
+                <td>ASUS Router</td>
+            </tr>
+            <tr class="vuln-high">
+                <td>7.2</td>
+                <td>CVE-2023-0936</td>
+                <td>Authentication bypass TP-Link</td>
+                <td>TP-Link Router</td>
+            </tr>
+            <tr class="vuln-medium">
+                <td>6.5</td>
+                <td>CVE-2023-0142</td>
+                <td>Path traversal in Synology DSM</td>
+                <td>Synology NAS</td>
+            </tr>
+                    </table>
+                </div>
+
+                <div class="zulu-view">
+                    <h3>ZULU View (5 data points)</h3>
+                    <div class="zulu-vector">
+                        <div class="m-score" style="background:#d32f2f">9</div>
+                        
+            <div class="band-row">
+                <span class="band-label" style="color:#d32f2f">Critical</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:100.0%;background:#d32f2f"></div>
+                </div>
+                <span class="band-count">9</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#f57c00">High</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:88.88888888888889%;background:#f57c00"></div>
+                </div>
+                <span class="band-count">8</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#fbc02d">Medium</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:11.11111111111111%;background:#fbc02d"></div>
+                </div>
+                <span class="band-count">1</span>
+            </div>
+            <div class="band-row">
+                <span class="band-label" style="color:#388e3c">Low</span>
+                <div class="band-bar-bg">
+                    <div class="band-bar" style="width:0.0%;background:#388e3c"></div>
+                </div>
+                <span class="band-count">0</span>
+            </div>
+                    </div>
+                    <div class="triage-badge" style="background:#d32f2f">
+                        IMMEDIATE
+                    </div>
+                    <p class="triage-desc">Critical vulnerability detected or systemic high-severity exposure</p>
+                    <p class="compression">Compression: 3.6x reduction</p>
+                </div>
+            </div>
+        </div>
+        
+</body>
+</html>
